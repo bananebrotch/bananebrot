@@ -264,6 +264,7 @@
         result.append(small, big);
         result.classList.add('is-shown');
         burst();
+        party();
         if (navigator.vibrate) navigator.vibrate([40, 40, 80]);
         if (removeBox.checked && !drawn.includes(name)) {
           drawn.push(name);
@@ -297,6 +298,37 @@
         wrap.appendChild(s);
         s.addEventListener('animationend', () => s.remove());
       }
+    }
+
+    /* Weihnachtlichs flügt über d Siite */
+    function party() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const layer = document.createElement('div');
+      layer.className = 'adv-party';
+      layer.setAttribute('aria-hidden', 'true');
+      const items = ['🎄', '🎁', '⭐', '❄️', '🔔', '🎅', '☃️', '🍪', '🦌', '🕯️', '🧦', '🍬', '✨', '🌟'];
+      const count = window.innerWidth < 600 ? 34 : 56;
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement('span');
+        s.textContent = items[i % items.length];
+        const fromLeft = Math.random() < 0.5;
+        s.style.left = (Math.random() * 100) + 'vw';
+        s.style.fontSize = (1.4 + Math.random() * 1.8) + 'rem';
+        s.style.setProperty('--x', ((fromLeft ? 1 : -1) * (20 + Math.random() * 160)) + 'px');
+        s.style.setProperty('--peak', -(45 + Math.random() * 55) + 'vh');
+        s.style.setProperty('--spin', (Math.random() * 720 - 360) + 'deg');
+        s.style.animationDuration = (2.6 + Math.random() * 1.8) + 's';
+        s.style.animationDelay = (Math.random() * 0.9) + 's';
+        layer.appendChild(s);
+      }
+      // Schlitte flügt dur s Bild
+      const sleigh = document.createElement('div');
+      sleigh.className = 'adv-sleigh';
+      sleigh.textContent = '🦌🦌🛷🎅';
+      sleigh.style.top = (8 + Math.random() * 18) + 'vh';
+      layer.appendChild(sleigh);
+      document.body.appendChild(layer);
+      window.setTimeout(() => layer.remove(), 6500);
     }
 
     spinBtn.addEventListener('click', spin);

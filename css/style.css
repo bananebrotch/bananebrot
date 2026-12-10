@@ -1588,3 +1588,38 @@ body.page-adv main, body.page-adv .site-footer { position: relative; z-index: 1;
 .adv-drawn ol { margin: 0 0 0.4rem; padding-left: 1.4rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.2rem 1rem; }
 .adv-panel .btn { margin-top: 0.9rem; }
 @media (prefers-reduced-motion: reduce) { .adv-snow { display: none; } }
+
+/* Fescht nach em Dräie: Weihnachtlichs flügt über d Siite */
+.adv-party { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.adv-party span {
+  position: absolute;
+  bottom: -3rem;
+  line-height: 1;
+  opacity: 0;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+  animation-name: adv-fly;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  animation-fill-mode: forwards;
+}
+@keyframes adv-fly {
+  0% { transform: translate(0, 0) rotate(0deg) scale(0.6); opacity: 0; }
+  10% { opacity: 1; }
+  55% { transform: translate(calc(var(--x) * 0.7), var(--peak)) rotate(calc(var(--spin) * 0.6)) scale(1); opacity: 1; }
+  100% { transform: translate(var(--x), calc(var(--peak) + 35vh)) rotate(var(--spin)) scale(0.9); opacity: 0; }
+}
+.adv-sleigh {
+  position: absolute;
+  left: 0;
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  white-space: nowrap;
+  transform: translateX(-110%) scaleX(-1);
+  filter: drop-shadow(0 0 14px rgba(255, 243, 196, 0.6));
+  animation: adv-sleigh 4.6s ease-in-out 0.3s forwards;
+}
+@keyframes adv-sleigh {
+  0% { transform: translateX(110vw) translateY(0) rotate(-4deg); }
+  25% { transform: translateX(70vw) translateY(-12px) rotate(-6deg); }
+  50% { transform: translateX(35vw) translateY(10px) rotate(-2deg); }
+  75% { transform: translateX(5vw) translateY(-14px) rotate(-6deg); }
+  100% { transform: translateX(-120%) translateY(0) rotate(-4deg); }
+}
