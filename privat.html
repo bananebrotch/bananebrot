@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privat · bananebrot.ch</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=20261210084940">
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t}catch(e){d.dataset.theme='light'}})();</script>
+  <link rel="stylesheet" href="css/style.css?v=20261210084940">
+</head>
+<body class="page-adv">
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a class="logo" href="/"><span class="logo-mark"><svg viewBox="35 37 140 140" aria-hidden="true"><circle class="lf" fill="#5a3416" cx="72" cy="78" r="13"/><circle class="lf" fill="#5a3416" cx="128" cy="78" r="13"/><path class="lf" fill="#5a3416" d="M44 112 Q100 178 156 112 Q160 106 154 104 Q100 150 50 104 Q42 104 44 112 Z"/><path class="ls" fill="#9a5410" d="M154 104 L164 96 L168 102 L158 110 Z"/></svg></span><span class="logo-name">bananebrot<span class="tld">.ch</span></span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/">Start</a></li>
+        <li><a href="/rezept">Rezept</a></li>
+        <li><a href="/impostor">Impostor</a></li>
+        <li><a href="/sterne">Sternehimmel</a></li>
+        <li><a href="/privat" aria-current="page">Privat</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Schoggi-Modus umschalten">
+        <span class="tt-track"><span class="tt-knob"></span></span>
+        <span class="tt-label">Schoggi-Modus</span>
+      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">☰</button>
+    </nav>
+  </header>
+
+  <main class="container adv-main">
+    <section class="adv-lock" id="adv-lock">
+      <div class="adv-lock-icon" aria-hidden="true">🔒</div>
+      <h1 class="adv-lock-title">Privat</h1>
+      <p class="adv-lock-text">Do chunnsch nur mit Passwort ine.</p>
+      <form class="adv-form" id="adv-form" autocomplete="off">
+        <label class="sr-only" for="adv-pw">Passwort</label>
+        <input id="adv-pw" type="password" placeholder="Passwort" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+        <button class="btn btn-primary" type="submit">Ufschliesse</button>
+      </form>
+      <p class="adv-msg" id="adv-msg" role="alert"></p>
+    </section>
+
+    <section class="adv-app" id="adv-app" hidden>
+      <div class="adv-hero">
+        <p class="adv-kicker">🎄 Dezember 2026 🎄</p>
+        <h1 class="adv-title" id="adv-title">Adventskalender</h1>
+        <p class="adv-sub">Dräi am Rad und lueg, wer hüt dra isch.</p>
+      </div>
+
+      <div class="adv-wheel-wrap">
+        <div class="adv-pointer" aria-hidden="true"></div>
+        <canvas class="adv-wheel" id="adv-wheel" width="600" height="600" aria-label="Glücksrad"></canvas>
+        <button class="adv-hub" id="adv-spin" type="button" aria-label="Rad dräie"><span>Dräie</span></button>
+      </div>
+
+      <p class="adv-result" id="adv-result" aria-live="polite"></p>
+
+      <div class="adv-panel card">
+        <label class="adv-check"><input type="checkbox" id="adv-remove" checked> Wer zoge worde isch, chunnt usem Rad</label>
+        <div class="adv-drawn" id="adv-drawn-wrap" hidden>
+          <h2>Scho dra gsi</h2>
+          <ol id="adv-drawn"></ol>
+        </div>
+        <button class="btn btn-ghost btn-small" id="adv-reset" type="button">Alli wieder ufs Rad</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span data-year>2026</span> bananebrot.ch – mit viel ❤️ und 🍌</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20261210084940"></script>
+  <script src="js/privat-daten.js?v=20261210084940"></script>
+  <script src="js/privat.js?v=20261210084940"></script>
+</body>
+</html>
