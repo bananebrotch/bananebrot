@@ -213,7 +213,7 @@ def build_message(deal):
         "curr": CURRENCY.upper(), "hl": "de"})
     is_super = deal["score"] <= SUPER_FACTOR
     message = {
-        "title": ("Super-Schnäppchen! " if is_super else "") + f"CHF {deal['price']:.0f}: Zürich - {deal['city']['name']} ({deal['city']['country']})",
+        "title": ("Super-Schnäppchen! " if is_super else "Schnäppchen: ") + f"CHF {deal['price']:.0f}: Zürich - {deal['city']['name']} ({deal['city']['country']})",
         "message": "\n".join(lines), "tags": ["airplane"],
         "priority": 4 if is_super else 2, "click": google,
         "actions": [{"action": "view", "label": "Google Flights", "url": google}],
