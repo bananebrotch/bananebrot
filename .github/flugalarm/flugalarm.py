@@ -28,12 +28,13 @@ MARKETS = ["ch", "de"]     # Datenquellen (Länder) von Aviasales
 
 # (bis km, max. CHF hin+zurück, max. Stopps pro Weg, min. Reisetage)
 TIERS = [
-    (1500,   60, 0, 2),    # z. B. Barcelona, Berlin, Rom
-    (3500,  110, 0, 3),    # z. B. Lissabon, Athen, Kanaren
-    (6500,  300, 1, 5),    # z. B. Dubai, New York
-    (9500,  400, 1, 6),    # z. B. Bangkok, Miami
-    (99999, 520, 2, 7),    # z. B. Tokio, Bali, Sydney
+    (1500,  100, 0, 2),    # z. B. Barcelona, Berlin, Rom
+    (3500,  250, 0, 3),    # z. B. Lissabon, Athen, Kanaren
+    (6500,  500, 1, 5),    # z. B. Dubai, New York
+    (9500,  650, 1, 6),    # z. B. Bangkok, Miami
+    (99999, 900, 2, 7),    # z. B. Tokio, Bali, Sydney
 ]
+SUPER_FACTOR = 0.60        # ab 40 % unter der Grenze: laute Meldung, sonst lautlos
 TWO_STOP_FACTOR = 0.85     # 2 Stopps nur, wenn nochmals 15 % günstiger
 MAX_HOURS_ONE_WAY = 32     # längere Reisezeiten ignorieren
 
@@ -210,10 +211,11 @@ def build_message(deal):
     google = "https://www.google.com/travel/flights?" + urllib.parse.urlencode({
         "q": f"Flights from {ORIGIN} to {deal['dest']} on {deal['out']} through {deal['back']}",
         "curr": CURRENCY.upper(), "hl": "de"})
+    is_super = deal["score"] <= SUPER_FACTOR
     message = {
-        "title": f"CHF {deal['price']:.0f}: Zürich - {deal['city']['name']} ({deal['city']['country']})",
+        "title": ("Super-Schnäppchen! " if is_super else "") + f"CHF {deal['price']:.0f}: Zürich - {deal['city']['name']} ({deal['city']['country']})",
         "message": "\n".join(lines), "tags": ["airplane"],
-        "priority": 4 if deal["score"] <= 0.75 else 3, "click": google,
+        "priority": 4 if is_super else 2, "click": google,
         "actions": [{"action": "view", "label": "Google Flights", "url": google}],
     }
     if deal["link"].startswith("/"):
